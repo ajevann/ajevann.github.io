@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <base href="/">
+
+  <title>alex vann - euler</title>
+
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body>
+
+  <a href="../../../pages/euler.html">back</a>
+
+  <p id="079"><strong>Problem 79 - Passcode derivation</strong></p>
+  <p>A common security method used for online banking is to ask the user for three random characters from a passcode.
+    For example, if the passcode was 531278, they may ask for the 2nd, 3rd, and 5th characters; the expected reply would
+    be: 317.</p>
+  <p>The text file, <a href="../../../pages/euler/p_067/data.txt">p_079_data.txt</a>, contains fifty successful login attempts.</p>
+  <p>Given that the three characters are always asked for in order, analyse the file so as to determine the shortest
+    possible secret passcode of unknown length.</p>
+
+  <p><i>Approach...</i></p>
+  <p>First I created a simple table listing each digit, a before (what digits the current digit comes
+    before), and an after (what digits the current digit comes after). Simple enough. Next task was to go through each
+    successful entry and record the various positions of each digit with relation to others.</p>
+  <p> Given 317 we already
+    know the relative positions of 3, 1, and 7. Any following entry will abide by this order in some way are enhance it
+    (provide more data to make the order more specific). </p>
+
+  <pre>    Before    After
+0             1362789
+1   80296     37
+2   908       1367
+3   198620    7
+4   
+5   
+6   8092      731
+7   3621098   
+8   90        37261
+9   0         316287</pre>
+  <p>We can see that after each entry has been observed the digits 4 and 5 are not listed, allowing us to deduce that
+    they are not part of the actual passcode. To build the actual passcode we can simply say, "The digit 0 has seven
+    digit preceeding it. We can place it in the eight digit place. The digit 1 has five digits succeeding it and two
+    digits preceeding it. We can place it in the third place." And so on.</p>
+  <p><i>Solution...</i><code>73162890</code></p>
+
+
+</body>
+
+</html>
