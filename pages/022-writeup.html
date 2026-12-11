@@ -6,7 +6,7 @@
   <meta name="description" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <base href="/">
+  <base href="../">
 
   <title>alex vann - euler</title>
 
@@ -15,19 +15,36 @@
 
 <body>
   
-  <a href="../index.html">home</a> | <a href="./euler.html">euler projects</a>
+  <a href="../index.html">home</a> | <a href="../pages/euler.html">euler projects</a>
 
-  <h3 id="022"><strong>Problem 22 - Name Score</strong></strong></h3>
+  <h3 id="022"><strong>problem 22 - name score</strong></strong></h3>
+
   <p>Analysis and solution for Problem 22...</p>
   
-  <p><i>Approach...</i></p>
-  <p>... (Detailed approach goes here)</p>
+  <!-- <p><i>Approach...</i></p>
+  <p>... (Detailed approach goes here)</p> -->
 
   <p><i>Code used...</i></p>
 
-  <pre><code>... (Code snippet) ...</code></pre>
+  <pre>
+    <code>
+const dataRaw = fs.readFileSync('./022-data.txt', 'utf-8');
+let data = (dataRaw || '').replaceAll('\"', '').split(',');
 
-  <p><i>Solution...</i><code>Final Answer Here</code></p>
+data.sort();
+
+let total = 0;
+data.forEach((name, i) => {
+  const decimals = [...name].map(char => char.codePointAt(0) - 64);
+  const wordTotal = decimals.reduce((sum, letter) => sum + (letter), 0);
+  total += (wordTotal * (i + 1));
+});
+
+console.log('total:', total);
+    </code>
+  </pre>
+
+  <p><i>Solution...</i><code>871198282</code></p>
 
 </body>
 
