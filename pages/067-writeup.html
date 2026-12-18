@@ -2,49 +2,29 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="description" content="">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
   <base href="../">
-
   <title>alex vann - euler</title>
-
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
 
 <body>
-  
   <a href="../index.html">home</a> | <a href="../pages/euler.html">euler projects</a>
 
-  <h3 id="067"><strong>problem 67 - maximum path sum ii</strong></h3>
+  <h3><strong><a href="https://projecteuler.net/problem=67">problem 67 - maximum path sum ii</a></strong></h3>
 
-  <p>By starting at the top of the triangle below and moving to adjacent numbers on the row below, the maximum total
-    from top to bottom is 23.</p>
+  <article>
+    <div class="problem-writeup">
+      <p>Beginning from the top and creating a tree-like path towards the bottom can quickly be seen as
+        being an inefficient way to find the solution. At first glance, it appears that there are 2^99 possible paths to
+        find the solution (though don't quote me on that). So how to begin to solve this problem? Without using brute
+        force
+        we are left with beginning at the bottom. The benefit of this approach is that paths are weeded out by being
+        compared to neighboring paths, leaving only the largest paths to continue on.</p>
+      <p> Programmatically, I inputed the
+        data (with some parsing) into an array which I then traversed from the bottom up. The number at the top of the
+        "pyramid" array is the max sum path.</p>
 
-  <pre align="center">
-   3    
-  7 4   
- 2 4 6  
-8 5 9 3 
-  </pre>
-
-  <p>That is, 3 + 7 + 4 + 9 = 23.</p>
-  <p>Find the maximum total from top to bottom in <a href="../pages/067-data.txt">p_067_data.txt</a>, a 15K
-    text file containing a triangle with one-hundred rows.</p>
-  <p><i>Approach...</i></p>
-  <p>Beginning from the top and creating a tree-like path towards the bottom can quickly be seen as
-    being an inefficient way to find the solution. At first glance, it appears that there are 2^99 possible paths to
-    find the solution (though don't quote me on that). So how to begin to solve this problem? Without using brute force
-    we are left with beginning at the bottom. The benefit of this approach is that paths are weeded out by being
-    compared to neighboring paths, leaving only the largest paths to continue on.</p>
-  <p> Programmatically, I inputed the
-    data (with some parsing) into an array which I then traversed from the bottom up. The number at the top of the
-    "pyramid" array is the max sum path.</p>
-
-  <p><i>Code used...</i></p>
-
-  <pre><code>ArrayList<String> data = FileIO.importFile("../p_067_data.txt");
+      <pre><code>ArrayList<String> data = FileIO.importFile("../p_067_data.txt");
 int[][] a = parse(data);
 
 for (int i = a.length - 2; i >= 0; i--) {
@@ -61,8 +41,13 @@ for (int i = a.length - 2; i >= 0; i--) {
 }
 
 System.out.println(a[0][0]);</code></pre>
+    </div>
 
-  <p><i>Solution...</i><code>7273</code></p>
+    <div class="problem-solution">
+      <h3>Solution:</h3>
+      <p><code>7273</code></p>
+    </div>
+  </article>
 
 </body>
 

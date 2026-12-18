@@ -12,6 +12,14 @@ p {
   margin-bottom: 0.5em;
 }
 
+pre, code {
+  white-space: pre-wrap;       /* Since CSS 2.1 */
+  white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+  white-space: -pre-wrap;      /* Opera 4-6 */
+  white-space: -o-pre-wrap;    /* Opera 7 */
+  word-wrap: break-word;       /* Internet Explorer 5.5+ */
+}
+
 .absolute-center {
   bottom: 0;
   left: 0;
@@ -21,4 +29,19 @@ p {
   right: 0;
   width: 50%;
   text-align: center;
+}
+
+.problem-statement { 
+  padding-bottom: 2em;
+  border-bottom: 1px solid grey;
+}
+
+.problem-writeup { 
+  padding-top: 2em;
+  padding-bottom: 2em;
+  border-bottom: 1px solid grey;
+}
+
+.problem-solution { 
+  padding-top: 2em;
 }

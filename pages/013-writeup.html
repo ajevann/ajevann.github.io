@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <base href="../">
+  <title>alex vann - euler</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+  <body>
+    <a href="../index.html">home</a> |
+    <a href="../pages/euler.html">euler projects</a>
+
+    <h3><strong><a href="https://projecteuler.net/problem=13">problem 13 - large sum</a></strong></h3>
+
+    <article>
+      <div class="problem-writeup">
+        <pre>
+const fs = require('fs');
+
+const dataRaw = fs.readFileSync('./013-data.txt', 'utf-8'); // 5,537,376,230
+const numbers  = dataRaw.split(',').map(n => n.split(''));
+
+let remainder = 0;
+let total = [];
+for (let index = numbers[0].length - 1; index >= 0; index--) {
+  total[index] = remainder;
+
+  for (let number = 0; number < numbers.length; number++) {
+    total[index] += Number(numbers[number][index]);
+  }
+
+  remainder = Math.floor( total[index] / 10 );
+  total[index] = total[index] % 10;
+}
+
+total.unshift(remainder);
+total = total.join('');
+
+console.log(total);
+console.log(total.substring(0, 10));
+        </pre>
+      </div>
+
+      <div class="problem-solution">
+        <h3>Solution:</h3>
+        <!-- 5537376230390876637302048746832985971773659831892672 -->
+        <p><code>5537376230</code></p>
+      </div>
+    </article>
+  </body>
+</html>
